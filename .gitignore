@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Environment variables (SECRETS)
+.env
+*/.env
+
+# Logs & OS files
+npm-debug.log*
+.DS_Store
+Thumbs.db
+dist/
