@@ -38,4 +38,15 @@ const protect = async (req, res, next) => {
   }
 };
 
-module.exports = { protect };
+const authorizeRoles = (...allowedRoles) => {
+  return (req, res, next) => {
+    const hasRole = req.user && req.user.role.some((r) => allowedRoles.includes(r));
+    if (!hasRole) {
+      res.status(403);
+      return next(new Error('Forbidden: you do not have permission for this action.'));
+    }
+    next();
+  };
+};
+
+module.exports = { protect, authorizeRoles };
