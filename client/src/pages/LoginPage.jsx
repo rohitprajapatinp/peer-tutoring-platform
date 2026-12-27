@@ -45,7 +45,7 @@ const LoginPage = ({ onAuthSuccess }) => {
         <label style={styles.label}>University Email</label>
         <input
           type="email"
-          placeholder="r.prajapati@wlv.ac.uk"
+          placeholder="Enter your email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           style={styles.input}
