@@ -62,7 +62,7 @@ const RegisterPage = ({ onAuthSuccess }) => {
         <label style={styles.label}>Full Name</label>
         <input
           type="text"
-          placeholder="Rohit Prajapati"
+          placeholder="Enter your full name"
           value={name}
           onChange={(e) => setName(e.target.value)}
           style={styles.input}
@@ -71,7 +71,7 @@ const RegisterPage = ({ onAuthSuccess }) => {
         <label style={styles.label}>University Email</label>
         <input
           type="email"
-          placeholder="r.prajapati@wlv.ac.uk"
+          placeholder="Enter your email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           style={styles.input}
