@@ -1,65 +1,181 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 const Navbar = ({ user, onLogout }) => {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleLogout = () => {
     onLogout();
     navigate('/login');
   };
 
+  const isHome = location.pathname === '/';
+  const isLogin = location.pathname === '/login';
+
   return (
-    <nav style={styles.nav}>
-      <Link to="/" style={styles.logo}>PeerTutor</Link>
+    <header style={styles.header}>
+      <nav style={styles.nav}>
+        <Link to="/" style={styles.brand}>
+          <span style={styles.brandBadge}>PT</span>
+          <span style={styles.brandText}>PeerTutor</span>
+        </Link>
 
-      <div style={styles.links}>
-        <Link to="/" style={styles.link}>Home</Link>
-
-        {!user ? (
-          <>
-            <Link to="/login" style={styles.link}>Login</Link>
-            <Link to="/register" style={styles.registerBtn}>Get Started</Link>
-          </>
-        ) : (
-          <>
-            <span style={styles.userName}>Hi, {user.name}</span>
-            <button onClick={handleLogout} style={styles.logoutBtn}>Logout</button>
-          </>
+        {!user && (
+          <div style={styles.centerLinks}>
+            <Link
+              to="/"
+              style={{
+                ...styles.navLink,
+                ...(isHome ? styles.navLinkActive : {}),
+              }}
+            >
+              Home
+            </Link>
+            <a href="/#how-it-works" style={styles.navLink}>
+              How It Works
+            </a>
+            <a href="/#modules" style={styles.navLink}>
+              Modules
+            </a>
+          </div>
         )}
-      </div>
-    </nav>
+
+        <div style={styles.actions}>
+          {!user ? (
+            <>
+              <Link
+                to="/login"
+                style={{
+                  ...styles.signInBtn,
+                  ...(isLogin ? styles.signInBtnActive : {}),
+                }}
+              >
+                Sign In
+              </Link>
+              <Link to="/register" style={styles.getStartedBtn}>
+                Get Started Free
+              </Link>
+            </>
+          ) : (
+            <>
+              <span style={styles.userBadge}>Hi, {user.name}</span>
+              <button onClick={handleLogout} style={styles.logoutBtn}>
+                Logout
+              </button>
+            </>
+          )}
+        </div>
+      </nav>
+    </header>
   );
 };
 
 const styles = {
+  header: {
+    backgroundColor: '#ffffff',
+    borderBottom: '1px solid #e2e8f0',
+    position: 'sticky',
+    top: 0,
+    zIndex: 10,
+  },
   nav: {
+    maxWidth: '1200px',
+    margin: '0 auto',
+    height: '64px',
+    padding: '0 1.5rem',
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: '1rem 2rem',
-    backgroundColor: '#ffffff',
-    borderBottom: '1px solid #e2e8f0',
+    gap: '1rem',
   },
-  logo: { margin: 0, fontSize: '1.3rem', fontWeight: 'bold', color: '#0f766e', textDecoration: 'none' },
-  links: { display: 'flex', alignItems: 'center', gap: '1.25rem' },
-  link: { color: '#334155', textDecoration: 'none', fontWeight: '500' },
-  registerBtn: {
-    backgroundColor: '#0f766e',
-    color: '#ffffff',
-    padding: '0.5rem 1rem',
-    borderRadius: '6px',
+  brand: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '0.55rem',
     textDecoration: 'none',
+  },
+  brandBadge: {
+    width: '32px',
+    height: '32px',
+    borderRadius: '8px',
+    backgroundColor: '#2563eb',
+    color: '#ffffff',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    fontWeight: '700',
+    fontSize: '0.9rem',
+  },
+  brandText: {
+    fontSize: '1.2rem',
+    fontWeight: '700',
+    color: '#0f172a',
+  },
+  centerLinks: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '0.75rem',
+  },
+  navLink: {
+    color: '#475569',
+    textDecoration: 'none',
+    fontWeight: '500',
+    fontSize: '0.92rem',
+    padding: '0.4rem 0.75rem',
+    borderRadius: '8px',
+  },
+  navLinkActive: {
+    backgroundColor: '#eff6ff',
+    color: '#2563eb',
     fontWeight: '600',
   },
-  userName: { color: '#0f766e', fontWeight: '600' },
+  actions: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '0.6rem',
+  },
+  signInBtn: {
+    backgroundColor: '#ffffff',
+    color: '#0f172a',
+    border: '1px solid #e2e8f0',
+    padding: '0.48rem 1rem',
+    borderRadius: '8px',
+    textDecoration: 'none',
+    fontWeight: '600',
+    fontSize: '0.9rem',
+  },
+  signInBtnActive: {
+    backgroundColor: '#eff6ff',
+    color: '#2563eb',
+    borderColor: '#bfdbfe',
+  },
+  getStartedBtn: {
+    backgroundColor: '#2563eb',
+    color: '#ffffff',
+    padding: '0.52rem 1.1rem',
+    borderRadius: '8px',
+    textDecoration: 'none',
+    fontWeight: '600',
+    fontSize: '0.9rem',
+  },
+  userBadge: {
+    backgroundColor: '#eff6ff',
+    color: '#1d4ed8',
+    padding: '0.35rem 0.85rem',
+    borderRadius: '999px',
+    fontWeight: '600',
+    fontSize: '0.88rem',
+  },
   logoutBtn: {
     padding: '0.45rem 0.9rem',
     border: '1px solid #cbd5e1',
-    borderRadius: '6px',
+    borderRadius: '8px',
     backgroundColor: '#ffffff',
+    color: '#0f172a',
     cursor: 'pointer',
     fontWeight: '600',
+    fontSize: '0.88rem',
   },
 };
 
