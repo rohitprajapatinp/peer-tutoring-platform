@@ -10,13 +10,17 @@ const Navbar = ({ user, onLogout }) => {
     navigate('/login');
   };
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const isHome = location.pathname === '/';
   const isLogin = location.pathname === '/login';
 
   return (
     <header style={styles.header}>
       <nav style={styles.nav}>
-        <Link to="/" style={styles.brand}>
+        <Link to="/" onClick={scrollToTop} style={styles.brand}>
           <span style={styles.brandBadge}>PT</span>
           <span style={styles.brandText}>PeerTutor</span>
         </Link>
@@ -25,6 +29,7 @@ const Navbar = ({ user, onLogout }) => {
           <div style={styles.centerLinks}>
             <Link
               to="/"
+              onClick={scrollToTop}
               style={{
                 ...styles.navLink,
                 ...(isHome ? styles.navLinkActive : {}),
@@ -80,10 +85,9 @@ const styles = {
     zIndex: 10,
   },
   nav: {
-    maxWidth: '1200px',
-    margin: '0 auto',
+    width: '100%',
     height: '64px',
-    padding: '0 1.5rem',
+    padding: '0 2.5rem',
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
