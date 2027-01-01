@@ -2,9 +2,22 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: #f8fafc;
   color: #0f172a;
+}
+
+input:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+button:hover {
+  opacity: 0.94;
 }
