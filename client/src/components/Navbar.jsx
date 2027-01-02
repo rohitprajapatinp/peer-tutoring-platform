@@ -16,6 +16,7 @@ const Navbar = ({ user, onLogout }) => {
 
   const isHome = location.pathname === '/';
   const isLogin = location.pathname === '/login';
+  const isProfile = location.pathname === '/profile';
 
   return (
     <header style={styles.header}>
@@ -25,7 +26,29 @@ const Navbar = ({ user, onLogout }) => {
           <span style={styles.brandText}>PeerTutor</span>
         </Link>
 
-        {!user && (
+        {user ? (
+          <div style={styles.centerLinks}>
+            <Link
+              to="/"
+              onClick={scrollToTop}
+              style={{
+                ...styles.navLink,
+                ...(isHome ? styles.navLinkActive : {}),
+              }}
+            >
+              Home
+            </Link>
+            <Link
+              to="/profile"
+              style={{
+                ...styles.navLink,
+                ...(isProfile ? styles.navLinkActive : {}),
+              }}
+            >
+              Profile &amp; Bio
+            </Link>
+          </div>
+        ) : (
           <div style={styles.centerLinks}>
             <Link
               to="/"
@@ -64,7 +87,9 @@ const Navbar = ({ user, onLogout }) => {
             </>
           ) : (
             <>
-              <span style={styles.userBadge}>Hi, {user.name}</span>
+              <Link to="/profile" style={styles.userBadge}>
+                Hi, {user.name}
+              </Link>
               <button onClick={handleLogout} style={styles.logoutBtn}>
                 Logout
               </button>
@@ -170,6 +195,7 @@ const styles = {
     borderRadius: '999px',
     fontWeight: '600',
     fontSize: '0.88rem',
+    textDecoration: 'none',
   },
   logoutBtn: {
     padding: '0.45rem 0.9rem',
