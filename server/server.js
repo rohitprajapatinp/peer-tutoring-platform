@@ -3,6 +3,7 @@ const cors = require('cors');
 const dotenv = require('dotenv');
 const connectDB = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
+const profileRoutes = require('./routes/profileRoutes');
 const { notFound, errorHandler } = require('./middleware/errorMiddleware');
 
 // Load environment variables
@@ -24,8 +25,9 @@ app.get('/', (req, res) => {
 
 // Mount API Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/profile', profileRoutes);
 
-// Error Handling Middlewares (Must be placed AFTER all routes)
+// Error Handling Middlewares
 app.use(notFound);
 app.use(errorHandler);
 

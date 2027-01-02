@@ -79,7 +79,9 @@ const HomePage = ({ user }) => {
             <p style={styles.cardText}>
               Edit your student bio and manage your dual Learner / Tutor roles.
             </p>
-            <span style={styles.statusTag}>Planned: Sprint 2</span>
+            <Link to="/profile" style={styles.profileBtn}>
+              Edit Profile &rarr;
+            </Link>
           </div>
 
           <div style={styles.infoCard}>
@@ -783,6 +785,16 @@ const styles = {
     fontWeight: '600',
     padding: '0.25rem 0.6rem',
     borderRadius: '6px',
+  },
+  profileBtn: {
+    display: 'inline-block',
+    backgroundColor: '#2563eb',
+    color: '#ffffff',
+    fontSize: '0.8rem',
+    fontWeight: '600',
+    padding: '0.35rem 0.75rem',
+    borderRadius: '6px',
+    textDecoration: 'none',
   },
 };
 
