@@ -5,6 +5,7 @@ import Navbar from './components/Navbar';
 import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
+import ProfilePage from './pages/ProfilePage';
 import NotFoundPage from './pages/NotFoundPage';
 
 const getSavedUser = () => {
@@ -44,6 +45,11 @@ function App() {
     setUser(userData);
   };
 
+  const handleUserUpdate = (updatedUser) => {
+    localStorage.setItem('user', JSON.stringify(updatedUser));
+    setUser(updatedUser);
+  };
+
   const handleLogout = () => {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
@@ -63,6 +69,16 @@ function App() {
           <Route
             path="/register"
             element={user ? <Navigate to="/" /> : <RegisterPage onAuthSuccess={handleAuthSuccess} />}
+          />
+          <Route
+            path="/profile"
+            element={
+              user ? (
+                <ProfilePage user={user} onUserUpdate={handleUserUpdate} />
+              ) : (
+                <Navigate to="/login" />
+              )
+            }
           />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
